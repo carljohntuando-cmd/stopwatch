@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chronos Stopwatch</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="clock-app">
+    <div class="timer-card">
+        <div class="card-header">
+            <h1 class="card-title">Digital Chronos</h1>
+            <div class="theme-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle" aria-label="Toggle dark theme">
+                    <span class="slider"></span>
+                </label>
+                <span class="theme-label">Dark</span>
+            </div>
+        </div>
+
+        <div class="time-readout" id="timerDisplay">
+            <span class="hours">00</span><span class="separator">:</span>
+            <span class="minutes">00</span><span class="separator">:</span>
+            <span class="seconds">00</span><span class="separator">.</span>
+            <span class="milliseconds">00</span>
+        </div>
+        
+        <div class="action-buttons">
+            <button id="startBtn" class="app-btn start-btn">Start</button>
+            <button id="stopBtn" class="app-btn stop-btn" disabled>Stop</button>
+            <button id="resetClearBtn" class="app-btn secondary-btn" disabled>Reset</button>
+            <button id="lapMarkBtn" class="app-btn secondary-btn" disabled>Lap</button>
+        </div>
+    </div>
+
+    <div class="lap-history-panel">
+        <h2 class="panel-title">Lap History</h2>
+        <div class="feature-toggle">
+            <label for="showSplits">Show Split Time:</label>
+            <input type="checkbox" id="showSplits" checked>
+        </div>
+        <ul id="lapListContainer" class="lap-list">
+            </ul>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,254 @@
+:root {
+    --color-primary: #3498db; /* Elegant Blue */
+    --color-secondary: #ecf0f1;
+    --color-text: #2c3e50;
+    --color-card-bg: #ffffff;
+    --color-body-bg: #f5f7fa;
+    --color-shadow: rgba(44, 62, 80, 0.1);
+    --color-danger: #e74c3c;
+    --color-success: #2ecc71;
+}
+
+/* Dark theme variables applied when body has .dark-theme */
+.dark-theme {
+    --color-primary: #58a6ff;
+    --color-secondary: #2b2f33;
+    --color-text: #e6edf3;
+    --color-card-bg: #121417;
+    --color-body-bg: #0b0d0f;
+    --color-shadow: rgba(0,0,0,0.6);
+    --color-danger: #ff6b6b;
+    --color-success: #39d353;
+}
+
+/* Base Reset & Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-body-bg);
+    color: var(--color-text);
+    padding: 20px;
+}
+
+/* Main Application Container (Stopwatch + Lap Panel) */
+.clock-app {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px; /* Max width for a clean look */
+    width: 100%;
+    gap: 25px;
+}
+
+/* Timer Card (The main clock component) */
+.timer-card {
+    background: var(--color-card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px var(--color-shadow);
+    text-align: center;
+}
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+.theme-toggle label {
+    color: var(--color-text);
+    font-weight: 600;
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 26px;
+}
+.switch input { /* hide native checkbox */
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--color-secondary);
+    transition: 0.25s;
+    border-radius: 999px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    top: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.25s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+.switch input:checked + .slider {
+    background-color: var(--color-primary);
+}
+.switch input:checked + .slider::before {
+    transform: translateX(20px);
+}
+.theme-label {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* Time Display - BIGGER AND MORE ELEGANT */
+.time-readout {
+    font-family: monospace;
+    font-size: 5.5rem; /* Significantly larger font size */
+    font-weight: 300;
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+    color: var(--color-text);
+}
+.time-readout .separator {
+    color: var(--color-primary);
+    font-weight: 400;
+    margin: 0 5px;
+}
+.milliseconds {
+    font-size: 0.5em; /* Smaller milliseconds for elegance */
+    opacity: 0.7;
+}
+
+
+/* Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.app-btn {
+    flex-grow: 1;
+    padding: 15px 10px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+.app-btn:active {
+    transform: scale(0.98);
+}
+.app-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.start-btn {
+    background-color: var(--color-success);
+    color: white;
+}
+.stop-btn {
+    background-color: var(--color-danger);
+    color: white;
+}
+.secondary-btn {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+/* Lap History Panel */
+.lap-history-panel {
+    background: var(--color-card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 15px var(--color-shadow);
+}
+.panel-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 8px;
+}
+
+.lap-list {
+    list-style: none;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px; /* for scrollbar spacing */
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-secondary);
+    font-size: 0.95rem;
+}
+
+.lap-number {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+.lap-time {
+    font-weight: 500;
+}
+.lap-split {
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--color-text);
+}
+
+/* Feature Toggle Style */
+.feature-toggle {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+.feature-toggle label {
+    margin-right: 8px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 450px) {
+    .time-readout {
+        font-size: 3.5rem;
+    }
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+    .app-btn {
+        flex-basis: 48%; /* Allows two buttons per row on small screens */
+    }
+}
